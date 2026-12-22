@@ -1,8 +1,8 @@
 /* Macchiato Rosewater */
 @define-color accent #f4dbd6;
 @define-color txt #cad3f5;
-@define-color bg #24273a;
-@define-color bg2 #494d64;
+@define-color bg rgba(24, 24, 37, 0.75);
+@define-color bg2 rgba(49, 49, 68, 0.85);
 
  * {
     font-family: 'JetBrains Mono Nerd Font', monospace;
@@ -35,7 +35,7 @@
     margin: 5px;
     padding: 10px;
     border: none;
-    background-color: @bg;
+    background-color: transparent;
     animation: fadeIn 0.5s ease-in-out both;
  }
 
@@ -55,7 +55,7 @@
     margin: 5px;
     padding: 10px;
     border: none;
-    background-color: @bg;
+    background-color: transparent;
  }
 
  /* Scroll */
@@ -63,6 +63,7 @@
     margin: 0px;
     padding: 10px;
     border: none;
+    background-color: transparent;
  }
 
  /* Input */
@@ -82,6 +83,10 @@
     border: none;
     color: @txt;
     animation: fadeIn 0.5s ease-in-out both;
+ }
+
+ #entry {
+    background-color: transparent;
  }
 
  /* Selected Entry */

@@ -279,7 +279,7 @@ spawn-sh-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store -max-items 30"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store -max-items 30"
 spawn-sh-at-startup "fcitx5 --replace -d"
-spawn-sh-at-startup "blueman"
+spawn-sh-at-startup "blueman-manager"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -340,17 +340,56 @@ window-rule {
     open-floating true
 }
 
+// 全局背景模糊参数（窗口通过 ext-background-effect 或下面的规则请求时生效）
+blur {
+    passes 3
+    offset 3
+    noise 0.02
+    saturation 1.5
+}
+
 // 1. 全局窗口圆角设置
 window-rule {
     geometry-corner-radius 10        // 圆角半径，可按喜好调整
     clip-to-geometry true
 }
 
-// 2. Foot 专用规则：浮动模式
+// 2. 失焦窗口半透明，聚焦窗口保持不透明
 window-rule {
-    match app-id="foot"
+    match is-active=false
+    opacity 0.85
+}
+
+// 3. Foot 专用规则：浮动 + 终端始终半透明 + 背景模糊
+window-rule {
+    match app-id=r#"^foot$"#
     //draw-border-with-background false
     open-floating true
+    // 覆盖“失焦窗口半透明”规则，避免与 foot 自身的 alpha 叠加导致过透
+    opacity 1.0
+    // 模糊窗口身后的内容（xray false 才是真正的背景模糊，
+    // 否则只会模糊壁纸而忽略下方窗口）
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// 4. wofi 启动器：背景模糊（norm_window 开启时它是普通窗口，否则是 layer-shell，两条都加上）
+window-rule {
+    match app-id=r#"^wofi$"#
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace=r#"^wofi$"#
+    background-effect {
+        blur true
+        xray false
+    }
 }
 
 // Example: block out two password managers from screen capture.

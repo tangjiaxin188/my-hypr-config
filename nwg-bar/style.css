@@ -1,59 +1,75 @@
-/* Window background */
+/* nwg-bar 全屏电源菜单：硬朗、扁平、无边框 */
 window {
-    background-color: rgba(20, 20, 25, 0.25);
-    border: 2px solid rgba(120, 120, 130, 0.4);
-    border-radius: 12px;
+    font-family: "JetBrainsMono NFP", "Noto Sans CJK SC", sans-serif;
+    font-size: 15pt;
+    font-weight: 600;
+    color: #cdd6f4;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
     padding: 0;
 }
 
-/* Outer container – the full layout area */
 #outer-box {
     margin: 0;
     padding: 0;
     background: none;
 }
 
-/* Inner container – where the buttons live */
 #inner-box {
-    background-color: rgba(30, 30, 35, 0.9);
-    border-radius: 12px;
-    /* border: 1px solid rgba(120, 120, 130, 0.4); */
-    padding: 15px;
-    margin: 6px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
-/* Remove button/image default look */
-button, image {
+button,
+image {
     background: none;
     border: none;
     box-shadow: none;
 }
 
-/* Buttons (text and icons) */
 button {
-	font-family: "Sans", "Noto Sans", "Cantarell", sans-serif;
-    font-size: 13px;
-    color: #d0d0d0;
-    padding: 10px 20px;
-    margin: 6px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 2px solid transparent;
+    font-family: "JetBrainsMono NFP", "Noto Sans CJK SC", sans-serif;
+    font-size: 15pt;
+    font-weight: 600;
+    color: #e6e9f0;
+    min-width: 190px;
+    min-height: 190px;
+    padding: 24px;
+    margin: 20px;
+    border-radius: 24px;
+    background-color: rgba(30, 30, 46, 0.65);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    transition: none;
 }
 
-/* Hover effect */
+button:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
 button:hover {
-    background-color: rgba(120, 150, 255, 0.15);
-    border: 2px solid rgba(150, 170, 255, 0.4);
-    color: #ffffff;
+    background-color: #89b4fa;
+    color: #11111b;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    transition: none;
 }
 
-/* Pressed (active) button */
 button:active {
-    background-color: rgba(150, 170, 255, 0.25);
+    background-color: #b4befe;
+    color: #11111b;
+    border: none;
+    outline: none;
+    box-shadow: none;
 }
 
-/* Optional icon spacing */
 image {
-    margin-bottom: 4px;
+    margin-bottom: 10px;
 }

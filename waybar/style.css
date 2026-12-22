@@ -1,18 +1,20 @@
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: "Fira Mono";
-    font-weight: 500;
-    font-size: 18px;
+    min-height: 0;
+    min-width: 0;
+    font-family: Lexend, "JetBrainsMono NFP", "Noto Sans CJK SC", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
 
-    border-radius: 10px;
+    border-radius: 6px;
     text-shadow: none;
-    
-    transition-property: background;
-    transition-duration: 0.2s;
+    transition-property: background-color;
+    transition-duration: 0.5s;
 }
 
 window#waybar {
-    background-color: transparent;
+    background-color: rgba(11, 11, 18, 0.72);
+    color: #cdd6f4;
+    border-radius: 0;
 }
 
 window#waybar.hidden {
@@ -20,40 +22,67 @@ window#waybar.hidden {
 }
 
 #workspaces {
-    margin-top: 6px;
-    background: rgba(16, 20, 24, 0.5);
-    transition: none;
+    margin: 0;
+    padding: 0;
     margin-right: 10px;
-    font-size: 12px;
+    background: transparent;
+    transition: none;
+    font-size: 14px;
 }
 
 #workspaces button {
-    border: none;
     padding: 0 10px;
+    margin: 3px;
+    min-height: 26px;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-image: none;
+    border-radius: 6px;
     background-color: transparent;
-    color: #ffffff;
+    color: #e6e9f0;
+}
+
+#workspaces button:focus,
+#workspaces button:active {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-image: none;
 }
 
 #workspaces button:hover {
-    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-image: none;
+    background-color: rgba(49, 49, 68, 0.9);
+    color: #e6e9f0;
 }
 
 #workspaces button.active {
-    background: #fff9bb;
-    color: #000000;
+    background-color: transparent;
+    color: #89b4fa;
 }
 
 #workspaces button.active:hover {
-    background: #fffcdf;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-image: none;
+    background-color: rgba(49, 49, 68, 0.9);
+    color: #89b4fa;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    background-color: transparent;
+    color: #f38ba8;
 }
 
 #mode {
-    background-color: #64727D;
-    border-bottom: 3px solid #ffffff;
+    background-color: transparent;
+    border-bottom: 3px solid #89b4fa;
+    color: #cdd6f4;
 }
 
 #clock,
@@ -61,6 +90,7 @@ window#waybar.hidden {
 #memory,
 #network,
 #pulseaudio,
+#pulseaudio#microphone,
 #tray,
 #mode,
 #window,
@@ -68,73 +98,108 @@ window#waybar.hidden {
 #custom-poweroff,
 #custom-clipboard,
 #custom-arch {
-    margin-top: 6px;
-    padding: 0 12px;
-    color: #ffffff;
+    padding: 0 10px;
+    margin: 3px;
+    min-height: 26px;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #e6e9f0;
 }
 
-#custom-arch {
-    background-color: #b39ddb;
-    margin-left: 10px;
-    /* color: #000000; */
+#cpu {
+    color: #94e2d5;
 }
 
-#custom-poweroff {
-    background-color: #FF0000;
+#memory {
+    color: #cba6f7;
 }
 
-#custom-clipboard {
-    background-color: #7BD35F;
-    /* color: #000000; */
+#clock {
+    color: #74c7ec;
+}
+
+#network {
+    color: #89dceb;
+}
+
+#window {
+    font-family: 'Lexend', 'JetBrainsMono NFP', 'Noto Sans CJK SC', sans-serif;
+    font-weight: 500;
+    color: #cdd6f4;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+#pulseaudio {
+    color: #b4befe;
+}
+
+#pulseaudio.muted {
+    color: #a6adc8;
 }
 
 #battery {
-    background-color: #E54AFF;
-    color: #000000;
+    color: #a6e3a1;
+}
+
+#battery.charging {
+    color: #a6e3a1;
+}
+
+#battery.warning {
+    color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+}
+
+#custom-arch {
+    color: #89b4fa;
+}
+
+#custom-poweroff {
+    color: #f38ba8;
+}
+
+#custom-arch {
+    font-size: 26px;
+    padding: 0;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+#custom-poweroff {
+    font-size: 26px;
+    padding: 0 16px;
+    min-height: 26px;
+}
+
+#custom-clipboard {
+    color: #a6e3a1;
+}
+
+#tray {
+    background-color: transparent;
 }
 
 /* If workspaces is the leftmost module, omit left margin */
 .modules-left > widget:first-child > * {
-    margin-left: 16px;
+    margin-left: 10px;
 }
 
 /* If workspaces is the rightmost module, omit right margin */
 .modules-right > widget:last-child > * {
-    margin-right: 16px;
+    margin-right: 10px;
 }
 
-#clock {
-    background-color: #eefff1;
-    color: #000000;
+tooltip {
+    background-color: #181825;
+    border: 2px solid #89b4fa;
 }
 
-#cpu {
-    background-color: #FE968B;
-    color: #000000;
-}
-
-#memory {
-    background-color: #FFEAAA;
-    color: #000000;
-}
-
-#pulseaudio {
-    background-color: #b0f5e5;
-    color: #000000;
-}
-
-#network {
-    background-color: #87ddff;
-    color: #000000;
-}
-
-#tray {
-    background-color: rgba(16, 20, 24, 0.5);
-}
-
-#window {
-    font-family: 'Fira Mono', 'Noto Sans CJK SC', sans-serif;
-    font-weight: 400;
-    background-color: #cbecff;
-    color: #000000;
+tooltip label {
+    color: #cdd6f4;
 }

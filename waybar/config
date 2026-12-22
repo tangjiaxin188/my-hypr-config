@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top", 
-    "height": 40, 
+    "height": 32, 
     "spacing": 6,
     "modules-left": ["niri/window"],
     "modules-center": ["custom/arch","niri/workspaces"],
@@ -21,20 +21,20 @@
     },
     "custom/poweroff": {
 	"format":"\uf011",
-	"on-click": "nwg-bar"
+	"on-click": "nwg-bar -i 128"
     },
     "battery": {
-	"format": "{capacity}% \uf240",
-	"format-charging": "⚡ {capacity}% \uf240",
-	"format-warning": "⚠️ {capacity}% \uf243",
-    	"format-critical": "🔴 {capacity}% \uf244"
+	"format": "{capacity}% <span size=\"xx-large\" rise=\"-3pt\">\uf240</span>",
+	"format-charging": "⚡ {capacity}% <span size=\"xx-large\" rise=\"-3pt\">\uf240</span>",
+	"format-warning": "⚠️ {capacity}% <span size=\"xx-large\" rise=\"-3pt\">\uf243</span>",
+    	"format-critical": "🔴 {capacity}% <span size=\"xx-large\" rise=\"-3pt\">\uf244</span>"
     },
     "custom/arch": {
 	"format": "\uf303",
 	"on-click": "wofi --show drun"
     },
     "niri/window": {
-        "format": "\uf061 {}",
+        "format": "<span size=\"xx-large\" rise=\"-3pt\">\uf061</span> {}",
         "separate-outputs": true
     },
     "tray": {
@@ -43,33 +43,33 @@
     },
     "clock": {
         "interval": 1,
-        "format": "\uf017 {:%H:%M}",
-        "format-alt": "\uf133 {:%Y-%m-%d %H:%M %A}"
+        "format": "<span size=\"xx-large\" rise=\"-3pt\">\uf017</span> {:%H:%M}",
+        "format-alt": "<span size=\"xx-large\" rise=\"-3pt\">\uf133</span> {:%Y-%m-%d %H:%M %A}"
     },
     "cpu": {
         "interval": 1,
-        "format": " {usage}%",
+        "format": "<span size=\"xx-large\" rise=\"-3pt\"></span> {usage}%",
         "tooltip": false
     },
     "memory": {
         "interval": 1,
-        "format": " {used:0.2f}/{total:0.2f}G",
+        "format": "<span size=\"xx-large\" rise=\"-3pt\"></span> {used:0.2f}/{total:0.2f}G",
         "tooltip": false
     },
     "network": {
         "interval": 1,
-        "format-wifi": " {essid} ({signalStrength}%)",
-        "format-ethernet": "\uf796 {bandwidthUpBits} {bandwidthDownBits}",
-        "format-linked": " {ifname} (No IP)",
-        "format-disconnected": "⚠ Disconnected",
+        "format-wifi": "<span size=\"xx-large\" rise=\"-3pt\"></span> {essid} ({signalStrength}%)",
+        "format-ethernet": "<span size=\"xx-large\" rise=\"-3pt\">\uf796</span> {bandwidthUpBits} {bandwidthDownBits}",
+        "format-linked": "<span size=\"xx-large\" rise=\"-3pt\"></span> {ifname} (No IP)",
+        "format-disconnected": "<span size=\"xx-large\" rise=\"-3pt\">⚠</span> Disconnected",
         "tooltip-format": " {ifname} {ipaddr}/{cidr} via {gwaddr}",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
         "scroll-step": 5,
-        "format": "{icon} {volume}%",
+        "format": "<span size=\"xx-large\" rise=\"-3pt\">{icon}</span> {volume}%",
         "format-muted": "\uf466",
-        "format-bluetooth": " {volume}%",
+        "format-bluetooth": "<span size=\"xx-large\" rise=\"-3pt\"></span> {volume}%",
         "format-bluetooth-muted": "\uf466 ",
         "format-icons": {
             "headphone": "",
@@ -85,7 +85,7 @@
     },
     "pulseaudio#microphone":{
     	"format":"{format_source}",
-	"format-source":"\uf130 {volume}%",
+	"format-source":"<span size=\"xx-large\" rise=\"-3pt\">\uf130</span> {volume}%",
 	"format-source-muted": "\uf131",
     	"on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
 	"on-click-right": "pavucontrol",
