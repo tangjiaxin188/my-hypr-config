@@ -21,7 +21,7 @@
   },
   {
     "label": "Suspend",
-    "exec": "sh ~/lockandsleep.sh",
+    "exec": "sh -c ~/lockandsleep.sh",
     "icon": "/usr/share/nwg-bar/images/system-suspend.svg"
   }
 ]
